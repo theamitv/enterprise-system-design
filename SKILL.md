@@ -1,23 +1,34 @@
 ---
 name: enterprise-system-design
-description: System design generator — HLD, LLD, capacity planning, architecture for FAANG interview or production. Use when designing systems, preparing for architecture interviews, or reviewing system designs.
-user-invocable: true
-allowed-tools: Write, Read, Bash
+description: "System design generator — HLD, LLD, capacity planning, architecture for FAANG interview or production. Use when designing systems, preparing for architecture interviews, or reviewing system designs. Triggers on: 'design a URL shortener', 'design WhatsApp', 'design Uber', 'design YouTube', 'design Netflix', 'design Instagram', 'design banking system', 'design payment gateway', 'generate HLD', 'generate LLD', 'generate sequence diagram', 'compare architecture options', 'optimize existing design'."
 ---
 
 # Enterprise System Design Generator
 
 Transform a simple product idea, feature request, or scaling problem into a complete, production-ready system design package. Supports both FAANG-style interview mode and enterprise production mode.
 
-## When to Use
+## Quick Start
 
-- `Design a URL Shortener` / `Design WhatsApp` / `Design Uber`
-- `Design YouTube` / `Design Netflix` / `Design Instagram`
-- `Design Banking System` / `Design Stock Trading Platform`
-- `Design Multi-Tenant ERP` / `Design Payment Gateway`
-- `Generate HLD` / `Generate LLD`
-- `Generate Sequence Diagram` / `Generate ER Diagram`
-- `Compare Architecture Options` / `Optimize Existing Design`
+When the user says "design [system]" or "generate HLD", do NOT jump into diagrams. First gather requirements:
+
+1. "What's the problem statement? What does this system need to do?"
+2. "What are the scale requirements? Expected users, traffic, data volume?"
+3. "Any constraints? Budget, timeline, tech stack preferences?"
+4. "Is this for an interview or production?"
+
+Then run the appropriate mode.
+
+## Core Philosophy: Decision-Driven Design
+
+```
+Traditional:  Diagram → (hope it works)
+System Design:  Requirements → Capacity Planning → Trade-off Analysis → Design → ADRs
+```
+
+Every architectural decision must include:
+1. **Options considered** — What alternatives were evaluated?
+2. **Trade-offs** — What was gained and what was sacrificed?
+3. **Recommendation** — Which option was chosen and why?
 
 ## Modes
 
@@ -25,11 +36,11 @@ Transform a simple product idea, feature request, or scaling problem into a comp
 Problem clarification → requirements gathering → back-of-the-envelope estimation → API design → database design → HLD → deep dive → scaling strategy → bottlenecks → trade-offs → follow-up questions → common mistakes → ideal discussion flow.
 
 ### Production Mode (Enterprise Architecture)
-Full enterprise-grade architecture documentation with implementation-ready specifications.
+Full enterprise-grade architecture documentation with implementation-ready specifications, ADRs, and migration plans.
 
 ## Capacity Planning
 
-Estimate: DAU/MAU, concurrent connections, read/write RPS, peak traffic, storage growth, bandwidth, cache size, queue capacity, database connections, CPU/memory, network throughput, autoscaling thresholds, cost estimates.
+Estimate: DAU/MAU, concurrent connections, read/write RPS, peak traffic, storage growth, bandwidth, cache size, queue capacity, database connections, CPU/memory, network throughput, autoscaling thresholds, cost estimates. Use `scripts/estimate.sh` for quick calculations.
 
 ## High-Level Design (HLD)
 
@@ -85,6 +96,7 @@ Always generate:
 
 ## Quality Gates
 
+Before finalizing, verify:
 - Functional and non-functional requirements addressed
 - Capacity planning aligns with expected traffic
 - Security incorporated by design
@@ -92,6 +104,22 @@ Always generate:
 - Trade-offs explicitly documented
 - Design is scalable, maintainable, observable, and cost-aware
 - Recommendations evidence-based
+
+## Non-Negotiables
+
+1. **Never generate only diagrams.** Every decision must be explained.
+2. **Always document trade-offs.** There's no perfect design — only informed choices.
+3. **Think at Google/Amazon scale.** Design for 10x growth, not current load.
+4. **Security by design.** Not an afterthought — built into every layer.
+5. **Cost matters.** The best architecture that nobody can afford is useless.
+
+## Reference Files
+
+Load on demand:
+
+| File | When to Load | Contents |
+|------|-------------|----------|
+| `references/patterns.md` | During design | Common system design patterns and trade-off framework |
 
 ## Extension Hooks
 

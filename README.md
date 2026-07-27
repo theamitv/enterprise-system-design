@@ -1,22 +1,20 @@
 # Enterprise System Design Generator
 
-Enterprise-grade AI-powered system design skill for Claude Code.
-
-## Overview
+> System design generator — HLD, LLD, capacity planning, architecture for FAANG interview or production.
 
 Transform a simple product idea, feature request, or scaling problem into a complete, production-ready system design package. Supports both FAANG-style interview preparation and enterprise production architecture.
 
-## Features
+## What It Does
 
-- **Dual Mode**: Interview mode (FAANG-style HLD/LLD) and Production mode (enterprise architecture)
-- **Comprehensive Coverage**: HLD, LLD, capacity planning, database design, security, observability, cost optimization
-- **Technology Decision Matrix**: Compare and choose between databases, message queues, API styles, and more
-- **Rich Outputs**: Architecture Decision Records, HTML dashboard, JSON spec for AI agents
+- **Dual Mode** — Interview mode (FAANG-style HLD/LLD) and Production mode (enterprise architecture)
+- **Comprehensive Coverage** — HLD, LLD, capacity planning, database design, security, observability, cost optimization
+- **Technology Decision Matrix** — Compare and choose between databases, message queues, API styles, and more
+- **Rich Outputs** — Architecture Decision Records, HTML dashboard, JSON spec for AI agents
 
-## Installation
+## Install
 
 ```bash
-git clone https://github.com/your-org/enterprise-system-design.git ~/.claude/skills/enterprise-system-design
+npx skills add theamitv/enterprise-system-design
 ```
 
 ## Usage
@@ -30,12 +28,11 @@ Generate LLD
 Compare Architecture Options
 ```
 
-## Structure
+## File Structure
 
 ```
 enterprise-system-design/
 ├── SKILL.md
-├── README.md
 ├── references/
 │   └── patterns.md
 ├── examples/
